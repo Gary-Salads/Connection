@@ -5,7 +5,7 @@ CC = gcc
 # bytes as different types.
 CFLAGS = -I. -O2 -fno-strict-aliasing -g -Wall -Werror=vla
 # The allocator library
-LIBSO = libvm.so
+LIBSO = libconnect.so
 # Every .c file in this directory is part of the library
 SRCS = $(wildcard *.c)
 OBJS = $(SRCS:.c=.o)
@@ -22,7 +22,7 @@ default: $(LIBSO) $(TEST_BINS)
 $(LIBSO): $(OBJS)
 	$(CC) -shared $(CFLAGS) -o $@ $(OBJS)
 
-tests/bin/%: tests/%.c $(LIBSO) vmlib.h
+tests/bin/%: tests/%.c $(LIBSO) http-server.h
 	@mkdir -p tests/bin
 	$(CC) $(CFLAGS) -o $@ $< -L. -lvm -Wl,-rpath,'$$ORIGIN/../..'
 

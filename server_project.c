@@ -1,37 +1,37 @@
-#include "http-server.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include <unistd.h>
-#include <sys/wait.h>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#define PORTNUM 0 
 
-typedef struct{
-	char user[16];
-	char message[16];
-} reaction;
+int main(){
+	//create a socket
+	int network_socket;
+	network_socket = socket(AF_INET, SOCK_STREAM,0);
 
-typedef struct{
-	int id;
-	char timestamp[20];
-	char user[16];
-	char message[256];
-	int num_reactions;
-	reaction reactions[100];
-}post;
+	// specify an address for the socket
+	struct sockaddr_in server_address;
+	server_address.sin_family = AF_INET;
+	server_address.sin_port = htons(PORTNUM);
+	server_address.sin_addr.s_addr = INADDR_ANY;
 
-static post posts[100000];
-static int num_posts =0;
-
-
-
-int main(int argc, char *argv[])
-{
-	int port = 0;
-	if(argc >= 2)
+	int connection_status = connect(network_socket, (struct sockaddr *) &server_address, sizeof(server_address));
+	// check for error with the connection
+	if (connection_status == -1)
 	{
-
-		port = atoi(argv[1]);
+		perror("socket connection error");
 	}
-	start_server(&handle_request, port);
+
+	//recieve data from the server 
+	char server_response[256];
+	recv(network_socket, &server_response, sizeof(server_response),0);
+	
+	//print out the server's response
+	printf("server response: %s", server_response);
+
+	//and then close the socket
+	close(network_socket);
+	return 0;
 }
+

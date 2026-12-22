@@ -33,7 +33,7 @@ int main(){
 	send(client_socket, server_message, sizeof(server_message), 0);
 
 	//and then close the socket
-	close(network_socket);
+	close(server_socket);
 	return 0;
 }
 

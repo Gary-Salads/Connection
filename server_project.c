@@ -1,37 +1,38 @@
-#include "http-server.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include <unistd.h>
-#include <sys/wait.h>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#define PORTNUM 9000 
 
-typedef struct{
-	char user[16];
-	char message[16];
-} reaction;
+int main(){
+	char server_message[256] = "Greeting welcome to Tayler and Michael'sserver!";
 
-typedef struct{
-	int id;
-	char timestamp[20];
-	char user[16];
-	char message[256];
-	int num_reactions;
-	reaction reactions[100];
-} post;
+	//create a socket
+	int server_socket;
+	server_socket = socket(AF_INET, SOCK_STREAM,0);
 
-static post posts[100000];
-static int num_posts = 0;
+	// specify an address for the socket
+	struct sockaddr_in server_address;
+	server_address.sin_family = AF_INET;
+	server_address.sin_port = htons(PORTNUM);
+	server_address.sin_addr.s_addr = INADDR_ANY;
 
+	//bind the socket to our specified IP and port
+	bind(server_socket, (struct sockaddr*) &server_address, sizeof(server_address));
 
+	//listen for connection requests
+	listen(server_socket, 5);
 
-int main(int argc, char *argv[])
-{
-	int port = 0;
-	if(argc >= 2)
-	{
+	//gotta send it to the client
+	int client_socket;
+	client_socket = accept(server_socket, NULL, NULL); //change null's if you want to connect outside of the machine
 
-		port = atoi(argv[1]);
-	}
-	start_server(&handle_request, port);
+	//send the message
+	send(client_socket, server_message, sizeof(server_message), 0);
+
+	//and then close the socket
+	close(server_socket);
+	return 0;
 }
+

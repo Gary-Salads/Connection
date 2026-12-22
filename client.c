@@ -40,16 +40,16 @@ int main()
 	// printf("IP: %s\n", IP);
 	// printf("PORT_NUM: %d\n", PORT_NUM);
 
-	int result = connect(client_socket_FD, (struct sockaddr *) &server_address, sizeof(server_address));
-	// int result = connect(client_socket_FD, &server_address, sizeof(server_address)); // Vid.2 Implementation; Buggy...
-	printf("%d\n", result);
-	if (result == 0)
+	int connection_status = connect(client_socket_FD, (struct sockaddr *) &server_address, sizeof(server_address));
+	// int connection_status = connect(client_socket_FD, &server_address, sizeof(server_address)); // Vid.2 Implementation; Buggy...
+	printf("%d\n", connection_status);
+	if (connection_status < 0)
 	{
-		printf("Connected to %s:%d Successfully\n", IP, PORT_NUM);
+		printf("ERROR: Connection failed\n");
 	}
 	else
 	{
-		printf("ERROR: Connection failed\n");
+		printf("Connected to %s:%d Successfully\n", IP, PORT_NUM);
 	}
 
 	printf("Break 3\n");

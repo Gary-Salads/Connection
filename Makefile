@@ -1,5 +1,12 @@
 CC = gcc
 FLAGS = -Wall -g -o
 
-client: client.c
-	$(CC) $(FLAGS) client client.c
+default: server_project
+
+server_project: server_project.c client.c
+	$(CC) $(FLAGS) server_project server_project.c client client.c
+
+clean:
+	rm -f server_project client
+
+.PHONY: default clean

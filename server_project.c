@@ -6,6 +6,9 @@
 #define PORTNUM 0 
 
 int main(){
+
+	char server_message[256] = "Greeting welcome to Tayler and Michael'sserver!";
+
 	//create a socket
 	int server_socket;
 	server_socket = socket(AF_INET, SOCK_STREAM,0);
@@ -17,7 +20,7 @@ int main(){
 	server_address.sin_addr.s_addr = INADDR_ANY;
 
 	//bind the socket to our specified IP and port
-	bind(server_socekt, (struct sockaddr*) &server_address, sizeof(server_address));
+	bind(server_socket, (struct sockaddr*) &server_address, sizeof(server_address));
 
 	//listen for connection requests
 	listen(server_socket, 5);

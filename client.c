@@ -7,32 +7,39 @@
 
 
 #include <netinet/in.h>
+#include <arpa/inet.h>
+
+// Modifiable Parameters	TODO: Change IP to our server's address
+#define IP "142.250.88.46"	// Google's IP Address
+#define PORT_NUMBER 80		// Port for HTTP Connections
+
 
 // NOTE: We should create a header file so that
 // 		 MAX_SERVER_RESPONSE_LENGTH is only one value
 //		 that is decided in the server.c file.
 #define MAX_SERVER_RESPONSE_LENGTH 256 // TODO Placeholder
-#define PORT_NUMBER 9000 // TODO Placeholder
 
 
 int main()
 {
-	// Create Socket
-	int client_socket; 
+	// Create Socket File Descriptor
+	int client_socket_FD = socket(AF_INET, SOCK_STREAM, 0);
 
-	if ((client_socket = socket(AF_INET, SOCK_STREAM, 0)) < 0)
+	if (client_socket_FD < 0)
 	{
 		perror("socket failed");
 		exit(EXIT_FAILURE);
 	}
 
+	char* ip = IP;
 	// Specify Socket Address
 	struct sockaddr_in server_address;
 	server_address.sin_family = AF_INET;
-	server_address.sin_port = htons(PORT_NUMBER);
-	server_address.sin_addr.s_addr = INADDR_ANY;
+	server_address.sin_port = htons(PORT_NUMBER); // htons := "Host to Network [Unsigned] Short"
+	// server_address.sin_addr.s_addr = INADDR_ANY;
+	inet_pton(AF_INET, ip, &server_address.sin_addr.s_addr); // inet_p := "IPv4 Presentation to Unsigned Integer"
 
-	if (connect(client_socket, (struct sockaddr*) &server_address, sizeof(server_address)) < 0)
+	if (connect(client_socket_FD, (struct sockaddr*) &server_address, sizeof(server_address)) < 0)
 	{
 		printf("ERROR: Connection failed\n");
 	}
@@ -41,9 +48,9 @@ int main()
 	char response[MAX_SERVER_RESPONSE_LENGTH];
 	
 	// Copying from the video
-	recv(client_socket, &response, sizeof(response), 0);
+	recv(client_socket_FD, &response, sizeof(response), 0);
 	printf("Server: %s\n", response);
 	
-	close(client_socket);
+	close(client_socket_FD);
 	return 0;
 }

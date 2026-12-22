@@ -7,8 +7,8 @@
 
 int main(){
 	//create a socket
-	int network_socket;
-	network_socket = socket(AF_INET, SOCK_STREAM,0);
+	int server_socket;
+	server_socket = socket(AF_INET, SOCK_STREAM,0);
 
 	// specify an address for the socket
 	struct sockaddr_in server_address;
@@ -16,19 +16,18 @@ int main(){
 	server_address.sin_port = htons(PORTNUM);
 	server_address.sin_addr.s_addr = INADDR_ANY;
 
-	int connection_status = connect(network_socket, (struct sockaddr *) &server_address, sizeof(server_address));
-	// check for error with the connection
-	if (connection_status == -1)
-	{
-		perror("socket connection error");
-	}
+	//bind the socket to our specified IP and port
+	bind(server_socekt, (struct sockaddr*) &server_address, sizeof(server_address));
 
-	//recieve data from the server 
-	char server_response[256];
-	recv(network_socket, &server_response, sizeof(server_response),0);
-	
-	//print out the server's response
-	printf("server response: %s", server_response);
+	//listen for connection requests
+	listen(server_socket, 5);
+
+	//gotta send it to the client
+	int client_socket;
+	client_socket = accept(server_socket, NULL, NULL); //change null's if you want to connect outside of the machine
+
+	//send the message
+	send(client_socket, server_message, sizeof(server_message), 0);
 
 	//and then close the socket
 	close(network_socket);

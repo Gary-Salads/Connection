@@ -31,8 +31,10 @@ int main()
 	server_address.sin_family = AF_INET;
 	server_address.sin_port = htons(PORT_NUMBER);
 	server_address.sin_addr.s_addr = INADDR_ANY;
-
-	if (connect(client_socket, (struct sockaddr*) &server_address, sizeof(server_address)) < 0)
+	
+	//added initial connection
+	int connection_status = connect(client_socket, (struct sockaddr *) &server_address, sizeof(server_address));
+	if (connection_status == -1)
 	{
 		printf("ERROR: Connection failed\n");
 	}

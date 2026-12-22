@@ -7,6 +7,7 @@
 #define PORTNUM 9000 
 
 int main(){
+
 	char server_message[256] = "Greeting welcome to Tayler and Michael'sserver!";
 
 	//create a socket

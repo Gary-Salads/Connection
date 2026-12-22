@@ -3,7 +3,7 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
-#define PORTNUM 0 
+#define PORTNUM 9000 
 
 int main(){
 

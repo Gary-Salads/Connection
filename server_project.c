@@ -7,7 +7,7 @@
 
 int main(){
 
-	char server_message[256] = "Greetings! Welcome to Tayler and Michael's server!";
+	char server_message[256] = "Greeting welcome to Tayler and Michael'sserver!";
 
 	//create a socket
 	int server_socket;

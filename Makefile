@@ -1,10 +1,10 @@
-default: server_project client
+CC = gcc
+FLAGS = -Wall -g -o
 
-server_project: server_project.c 
-	gcc -g -Wall -o server_project server_project.c
+default: server_project
 
-client: client.c
-	gcc -g -Wall -o client client.c
+server_project: server_project.c client.c
+	$(CC) $(FLAGS) server_project server_project.c client client.c
 
 clean:
 	rm -f server_project client

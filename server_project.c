@@ -18,10 +18,10 @@ typedef struct{
 	char message[256];
 	int num_reactions;
 	reaction reactions[100];
-}post;
+} post;
 
 static post posts[100000];
-static int num_posts =0;
+static int num_posts = 0;
 
 
 
